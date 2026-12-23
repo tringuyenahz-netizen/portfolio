@@ -1,0 +1,103 @@
+/* =========================================================
+   DESIGN TOKENS & BASE RESET
+   Modern Tactical HUD / Minimalist Industrial
+   ========================================================= */
+
+:root {
+  /* Palette (matching original project oklch tokens in hex) */
+  --hud-yellow: #ffd800;
+  --hud-paper: #f2f2ef;
+  --hud-white: #ffffff;
+  --hud-night: #0e0e10;
+  --hud-night-card: #16171a;
+  --hud-ink-dark: #111214;
+  --hud-ink-light: #f4f4f1;
+  --hud-mute-light: #565960;
+  --hud-mute-dark: #9ca0a8;
+
+  /* Active theme scope (default: light) */
+  --hud-bg: var(--hud-paper);
+  --hud-surface: var(--hud-white);
+  --hud-ink: var(--hud-ink-dark);
+  --hud-mute: var(--hud-mute-light);
+  --hud-line: rgba(17, 18, 20, 0.14);
+  --hud-grid: rgba(17, 18, 20, 0.05);
+  --hud-chamfer: 14px;
+
+  /* Typography */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+/* Dark theme scope: Showcase section & adaptive header / side rail */
+.hud-dark {
+  --hud-bg: var(--hud-night);
+  --hud-surface: var(--hud-night-card);
+  --hud-ink: var(--hud-ink-light);
+  --hud-mute: var(--hud-mute-dark);
+  --hud-line: rgba(244, 244, 241, 0.14);
+  --hud-grid: rgba(244, 244, 241, 0.04);
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--hud-paper);
+  color: var(--hud-ink-dark);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--hud-yellow);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,709 @@
+/* =========================================================
+   INTRO LOADING SCREEN (z-index: 9999)
+   Split 2/3 Tactical HUD — 1/3 Industrial Elevator Shaft
+   ========================================================= */
+
+html[data-intro-skip="1"] .hud-intro {
+  display: none !important;
+}
+
+.hud-intro {
+  --intro-cab-w: clamp(68px, 34%, 138px);
+  --intro-cab-h: clamp(92px, 15vh, 128px);
+  --intro-lane-pad-top: 26px;
+
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  background-color: var(--hud-bg);
+  color: var(--hud-ink);
+  font-family: var(--font-mono);
+  border-top: 1px solid var(--hud-line);
+  transform: translateY(0%);
+  transition:
+    transform var(--intro-exit-ms, 650ms) cubic-bezier(0.76, 0, 0.24, 1),
+    border-top-color 140ms ease;
+  will-change: transform;
+  user-select: none;
+  touch-action: none;
+  overscroll-behavior: contain;
+  overflow: hidden;
+}
+
+.hud-intro.is-hidden {
+  display: none;
+  pointer-events: none;
+}
+
+.hud-intro.is-popping,
+.hud-intro.is-exiting {
+  border-top: 2px solid var(--hud-yellow);
+}
+
+.hud-intro.is-exiting {
+  transform: translateY(100%);
+  pointer-events: none;
+}
+
+/* ---------- Left 2/3: Tactical HUD ---------- */
+.hud-intro-hud {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(20px, 3.2vw, 44px);
+  background-image:
+    linear-gradient(to right, var(--hud-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hud-grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+  border-right: 1px solid var(--hud-line);
+}
+
+.hud-intro-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hud-intro-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--hud-ink);
+  font-weight: 700;
+}
+
+.hud-intro-mark {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  background: var(--hud-yellow);
+  color: var(--hud-ink-dark);
+  font-size: 12px;
+  font-weight: 800;
+  --hud-chamfer: 6px;
+}
+
+.hud-intro-boot {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--hud-yellow);
+  animation: hud-intro-blink 1s steps(2, start) infinite;
+}
+
+.hud-intro-boot.is-online {
+  animation: none;
+}
+
+.hud-intro-boot-dot {
+  width: 7px;
+  height: 7px;
+  background-color: var(--hud-yellow);
+  box-shadow: 0 0 8px rgba(255, 216, 0, 0.75);
+}
+
+.hud-intro-center {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 680px;
+}
+
+.hud-intro-meta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--hud-mute);
+}
+
+.hud-intro-counter {
+  font-size: clamp(3.4rem, 11vw, 8.2rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--hud-ink);
+  transform-origin: left center;
+}
+
+.hud-intro-counter.is-online {
+  color: var(--hud-yellow);
+  text-shadow: 0 0 28px rgba(255, 216, 0, 0.38);
+  animation: hud-intro-text-pop 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hud-intro-track {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background-color: var(--hud-line);
+  overflow: hidden;
+}
+
+.hud-intro-fill {
+  height: 100%;
+  width: 100%;
+  background-color: var(--hud-yellow);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left center;
+  box-shadow: 0 0 10px rgba(255, 216, 0, 0.65);
+  will-change: transform;
+}
+
+.hud-intro-log {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 20px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--hud-mute);
+}
+
+.hud-intro-prompt {
+  color: var(--hud-yellow);
+}
+
+.hud-intro-log .is-ready {
+  color: var(--hud-ink);
+}
+
+.hud-intro-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hud-intro-skip {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--hud-line);
+  color: var(--hud-mute);
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color 140ms ease,
+    border-color 140ms ease,
+    background-color 140ms ease;
+}
+
+.hud-intro-skip:hover,
+.hud-intro-skip:focus-visible {
+  color: var(--hud-yellow);
+  border-color: var(--hud-yellow);
+  background-color: rgba(255, 216, 0, 0.08);
+  outline: none;
+}
+
+.hud-intro-skip-key {
+  color: var(--hud-ink);
+  margin-left: 4px;
+}
+
+.hud-intro-coords {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  color: var(--hud-mute);
+}
+
+/* ---------- Right 1/3: Elevator & Cable Shaft ---------- */
+.hud-intro-shaft {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: #0b0b0d;
+  background-image: linear-gradient(to bottom, var(--hud-grid) 1px, transparent 1px);
+  background-size: 100% 48px;
+}
+
+.hud-intro-shaft-head {
+  position: relative;
+  z-index: 3;
+  height: 68px;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--hud-line);
+  background-color: #0b0b0d;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--hud-mute);
+}
+
+.hud-intro-winch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--hud-line);
+  background-color: var(--hud-surface);
+}
+
+.hud-intro-winch-wheel {
+  width: 38px;
+  height: 38px;
+  color: var(--hud-ink);
+  transform: rotate(calc(var(--p, 0) * 1080deg));
+  will-change: transform;
+}
+
+.hud-intro-winch-state {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 6px;
+}
+
+.hud-intro-winch-led {
+  width: 6px;
+  height: 6px;
+  background-color: var(--hud-yellow);
+  animation: hud-intro-blink 0.65s steps(2, start) infinite;
+}
+
+.hud-intro-winch-state.is-locked {
+  color: var(--hud-yellow);
+}
+
+.hud-intro-winch-state.is-locked .hud-intro-winch-led {
+  animation: none;
+  box-shadow: 0 0 8px rgba(255, 216, 0, 0.9);
+}
+
+.hud-intro-lane {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.hud-intro-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--hud-line);
+}
+
+.hud-intro-rail--left {
+  left: calc(50% - var(--intro-cab-w) / 2 - 14px);
+}
+
+.hud-intro-rail--right {
+  right: calc(50% - var(--intro-cab-w) / 2 - 14px);
+}
+
+.hud-intro-floors {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: calc(var(--intro-lane-pad-top) + var(--intro-cab-h) / 2);
+  bottom: calc(var(--intro-cab-h) / 2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.hud-intro-floor {
+  height: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: rgba(244, 244, 241, 0.35);
+  overflow: visible;
+  transition: color 180ms ease;
+}
+
+.hud-intro-floor.is-reached {
+  color: var(--hud-ink);
+}
+
+.hud-intro-floor.is-top-locked {
+  color: var(--hud-yellow);
+}
+
+.hud-intro-floor-label {
+  min-width: 34px;
+}
+
+.hud-intro-floor-rule {
+  flex: 1;
+  height: 1px;
+  background-color: rgba(244, 244, 241, 0.08);
+  transition: background-color 180ms ease;
+}
+
+.hud-intro-floor.is-reached .hud-intro-floor-rule {
+  background-color: rgba(255, 216, 0, 0.26);
+}
+
+.hud-intro-floor-tick {
+  width: 6px;
+  height: 6px;
+  border: 1px solid rgba(244, 244, 241, 0.28);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.hud-intro-floor.is-reached .hud-intro-floor-tick {
+  border-color: var(--hud-yellow);
+  background-color: var(--hud-yellow);
+  box-shadow: 0 0 8px rgba(255, 216, 0, 0.55);
+}
+
+.hud-intro-travel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--intro-lane-pad-top);
+  bottom: var(--intro-cab-h);
+}
+
+.hud-intro-mover {
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc((1 - var(--p, 0)) * 100%));
+  will-change: transform;
+}
+
+.hud-intro-cab {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--intro-cab-w);
+  height: var(--intro-cab-h);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+}
+
+.hud-intro-cables {
+  position: absolute;
+  bottom: calc(100% - 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 200vh;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hud-intro-cable {
+  width: 2px;
+  height: 100%;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(244, 244, 241, 0.65) 0 6px,
+    rgba(244, 244, 241, 0.18) 6px 10px
+  );
+}
+
+.hud-intro.is-popping .hud-intro-cable,
+.hud-intro.is-exiting .hud-intro-cable {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #ffd800 0 6px,
+    rgba(255, 216, 0, 0.35) 6px 10px
+  );
+}
+
+.hud-intro-rig {
+  position: relative;
+  z-index: 2;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.hud-intro-shackle {
+  position: absolute;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--hud-ink);
+  background-color: var(--hud-surface);
+}
+
+.hud-intro-shackle--left {
+  left: calc(50% - 20px);
+}
+
+.hud-intro-shackle--right {
+  right: calc(50% - 20px);
+}
+
+.hud-intro-beacon {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translateX(-50%);
+  background-color: var(--hud-yellow);
+  box-shadow: 0 0 12px rgba(255, 216, 0, 0.85);
+  animation: hud-intro-beacon 0.55s ease-in-out infinite alternate;
+}
+
+.hud-intro-beacon.is-locked {
+  animation: none;
+  box-shadow: 0 0 18px var(--hud-yellow);
+}
+
+.hud-intro-clamp {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 18px;
+  margin-top: -2px;
+  background-color: var(--hud-mute);
+  opacity: 0.35;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease,
+    opacity 140ms ease;
+}
+
+.hud-intro-clamp--left {
+  left: -14px;
+  transform: translateX(-5px);
+}
+
+.hud-intro-clamp--right {
+  right: -14px;
+  transform: translateX(5px);
+}
+
+.hud-intro.is-popping .hud-intro-clamp,
+.hud-intro.is-exiting .hud-intro-clamp {
+  background-color: var(--hud-yellow);
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.hud-intro-cab-body {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--hud-surface);
+  border: 1px solid rgba(244, 244, 241, 0.78);
+  padding: 10px 10px 0;
+  overflow: hidden;
+  transition:
+    border-color 140ms ease,
+    box-shadow 180ms ease;
+}
+
+.hud-intro.is-popping .hud-intro-cab-body,
+.hud-intro.is-exiting .hud-intro-cab-body {
+  border-color: var(--hud-yellow);
+  box-shadow:
+    0 0 0 1px rgba(255, 216, 0, 0.7),
+    0 0 32px rgba(255, 216, 0, 0.42);
+}
+
+.hud-intro.is-popping .hud-intro-cab-body {
+  animation: hud-intro-cab-pop 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hud-intro-cab-flash {
+  position: absolute;
+  inset: 0;
+  background-color: var(--hud-yellow);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hud-intro.is-popping .hud-intro-cab-flash {
+  animation: hud-intro-flash 260ms ease-out forwards;
+}
+
+.hud-intro-cab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--hud-mute);
+}
+
+.hud-intro-cab-floor {
+  color: var(--hud-yellow);
+  font-weight: 700;
+}
+
+.hud-intro-cab-window {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 8px;
+  border: 1px solid var(--hud-line);
+  background-color: var(--hud-bg);
+}
+
+.hud-intro-cab-slit {
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 216, 0, 0.72),
+    rgba(244, 244, 241, 0.18)
+  );
+}
+
+.hud-intro-cab-hazard {
+  margin: 0 -10px;
+  height: 8px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #ffd800 0 6px,
+    #0e0e10 6px 12px
+  );
+  border-top: 1px solid rgba(244, 244, 241, 0.25);
+}
+
+.hud-intro-shaft-foot {
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  border-top: 1px solid var(--hud-line);
+  background-color: #0b0b0d;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--hud-mute);
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes hud-intro-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes hud-intro-beacon {
+  from {
+    opacity: 0.35;
+    transform: translateX(-50%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.1);
+  }
+}
+
+@keyframes hud-intro-cab-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes hud-intro-text-pop {
+  0% {
+    opacity: 0.45;
+    transform: translateY(4px) scale(0.98);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(0) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hud-intro-flash {
+  0% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Responsive (Mobile) ---------- */
+@media (max-width: 767px) {
+  .hud-intro {
+    grid-template-columns: 1fr 116px;
+    --intro-cab-w: 62px;
+    --intro-cab-h: 88px;
+  }
+
+  .hud-intro-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .hud-intro-coords,
+  .hud-intro-shaft-tag,
+  .hud-intro-shaft-foot,
+  .hud-intro-winch-state,
+  .hud-intro-floor-rule {
+    display: none;
+  }
+
+  .hud-intro-shaft-head {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 0 8px;
+  }
+
+  .hud-intro-floors {
+    left: 6px;
+    right: 6px;
+  }
+
+  .hud-intro-floor {
+    justify-content: space-between;
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-intro {
+    display: none !important;
+  }
+}

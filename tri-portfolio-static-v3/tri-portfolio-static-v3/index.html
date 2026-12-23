@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRÍ // DEV — Portfolio &amp; Blog</title>
+  <meta
+    name="description"
+    content="Trang cá nhân của Trí: lập trình viên C++, C#, Python, chuyên ngành A.I ứng dụng. Xem dự án, hồ sơ và blog."
+  />
+  <meta name="author" content="Trí" />
+  <meta property="og:title" content="TRÍ // DEV — Portfolio &amp; Blog" />
+  <meta
+    property="og:description"
+    content="Trang cá nhân của Trí: lập trình viên C++, C#, Python, chuyên ngành A.I ứng dụng. Xem dự án, hồ sơ và blog."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+
+  <!-- Fonts (fallback sang system fonts nếu không có mạng) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap"
+  />
+
+  <!-- Chống nháy 1 frame khi tải lại trang trong cùng phiên -->
+<script>
+    (function () {
+      try {
+        var nav = window.performance && performance.getEntriesByType
+          ? performance.getEntriesByType("navigation")[0]
+          : null;
+        var isReload = !!(nav && nav.type === "reload");
+        if (
+          (!isReload && sessionStorage.getItem("tri_intro_seen_v1") === "1") ||
+          (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+        ) {
+          document.documentElement.setAttribute("data-intro-skip", "1");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Stylesheets (phân tách theo chức năng) -->
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/hud.css" />
+  <link rel="stylesheet" href="assets/css/intro.css" />
+</head>
+<body>
+  <!-- =========================================================
+       INTRO LOADING SCREEN (z-index: 9999)
+       ========================================================= -->
+  <div id="intro-loader" class="hud-dark hud-intro" aria-label="Màn hình khởi động">
+    <span id="intro-sr-status" class="sr-only" role="status" aria-live="polite">
+      Đang tải portfolio.
+    </span>
+
+    <!-- Left 2/3: Tactical HUD -->
+    <div class="hud-intro-hud">
+      <div class="hud-intro-top">
+        <div class="hud-intro-brand">
+          <span class="hud-intro-mark hud-chamfer" aria-hidden="true">T</span>
+          <span>TRÍ // DEV</span>
+        </div>
+        <div id="intro-boot" class="hud-intro-boot">
+          <span class="hud-intro-boot-dot" aria-hidden="true"></span>
+          <span id="intro-boot-text">[SYSTEM BOOT]</span>
+        </div>
+      </div>
+
+      <div class="hud-intro-center">
+        <div class="hud-intro-meta" aria-hidden="true">
+          <span>SEQ // 01</span>
+          <span id="intro-meta-floor">ELEVATOR // F-04</span>
+        </div>
+
+        <div id="intro-counter" class="hud-intro-counter">00%</div>
+
+        <div class="hud-intro-track" aria-hidden="true">
+          <div class="hud-intro-fill"></div>
+        </div>
+
+        <div class="hud-intro-log">
+          <span class="hud-intro-prompt" aria-hidden="true">&gt;</span>
+          <span id="intro-log-text">INITIALIZING MODULES...</span>
+        </div>
+      </div>
+
+      <div class="hud-intro-bottom">
+        <button
+          id="intro-skip-btn"
+          type="button"
+          class="hud-intro-skip"
+          aria-label="Bỏ qua màn hình intro"
+        >
+          SKIP INTRO <span class="hud-intro-skip-key">[ESC]</span>
+        </button>
+
+        <span id="intro-coords" class="hud-intro-coords" aria-hidden="true">
+          HOIST_LINK // 00%
+        </span>
+      </div>
+    </div>
+
+    <!-- Right 1/3: Elevator & Cable Shaft -->
+    <div class="hud-intro-shaft" aria-hidden="true">
+      <div class="hud-intro-shaft-head">
+        <span class="hud-intro-shaft-tag">SHAFT // A-01</span>
+
+        <div class="hud-intro-winch">
+          <svg
+            class="hud-intro-winch-wheel"
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="24" cy="24" r="19" stroke="currentColor" stroke-width="1.5" />
+            <circle
+              cx="24"
+              cy="24"
+              r="13"
+              stroke="currentColor"
+              stroke-opacity="0.35"
+              stroke-width="1"
+            />
+            <line x1="24" y1="5" x2="24" y2="43" stroke="currentColor" stroke-width="1" />
+            <line x1="5" y1="24" x2="43" y2="24" stroke="currentColor" stroke-width="1" />
+            <circle id="intro-winch-hub" cx="24" cy="24" r="4" fill="#f4f4f1" />
+          </svg>
+        </div>
+
+        <span id="intro-winch-state" class="hud-intro-winch-state">
+          <span class="hud-intro-winch-led"></span>
+          <span id="intro-winch-text">HOIST</span>
+        </span>
+      </div>
+
+      <div class="hud-intro-lane">
+        <div class="hud-intro-rail hud-intro-rail--left"></div>
+        <div class="hud-intro-rail hud-intro-rail--right"></div>
+
+        <div class="hud-intro-floors">
+          <div class="hud-intro-floor" data-floor-label="TOP" data-floor-threshold="100">
+            <span class="hud-intro-floor-label">TOP</span>
+            <span class="hud-intro-floor-rule"></span>
+            <span class="hud-intro-floor-tick"></span>
+          </div>
+          <div class="hud-intro-floor" data-floor-label="F-01" data-floor-threshold="75">
+            <span class="hud-intro-floor-label">F-01</span>
+            <span class="hud-intro-floor-rule"></span>
+            <span class="hud-intro-floor-tick"></span>
+          </div>
+          <div class="hud-intro-floor" data-floor-label="F-02" data-floor-threshold="50">
+            <span class="hud-intro-floor-label">F-02</span>
+            <span class="hud-intro-floor-rule"></span>
+            <span class="hud-intro-floor-tick"></span>
+          </div>
+          <div class="hud-intro-floor" data-floor-label="F-03" data-floor-threshold="25">
+            <span class="hud-intro-floor-label">F-03</span>
+            <span class="hud-intro-floor-rule"></span>
+            <span class="hud-intro-floor-tick"></span>
+          </div>
+          <div class="hud-intro-floor is-reached" data-floor-label="F-04" data-floor-threshold="0">
+            <span class="hud-intro-floor-label">F-04</span>
+            <span class="hud-intro-floor-rule"></span>
+            <span class="hud-intro-floor-tick"></span>
+          </div>
+        </div>
+
+        <div class="hud-intro-travel">
+          <div class="hud-intro-mover">
+            <div class="hud-intro-cab">
+              <div class="hud-intro-cables">
+                <span class="hud-intro-cable"></span>
+                <span class="hud-intro-cable"></span>
+              </div>
+
+              <div class="hud-intro-rig">
+                <span class="hud-intro-shackle hud-intro-shackle--left"></span>
+                <span id="intro-beacon" class="hud-intro-beacon"></span>
+                <span class="hud-intro-shackle hud-intro-shackle--right"></span>
+              </div>
+
+              <span class="hud-intro-clamp hud-intro-clamp--left"></span>
+              <span class="hud-intro-clamp hud-intro-clamp--right"></span>
+
+              <div class="hud-intro-cab-body">
+                <div class="hud-intro-cab-flash"></div>
+                <div class="hud-intro-cab-top">
+                  <span>CAB-01</span>
+                  <span id="intro-cab-floor" class="hud-intro-cab-floor">F-04</span>
+                </div>
+                <div class="hud-intro-cab-window">
+                  <span class="hud-intro-cab-slit"></span>
+                  <span class="hud-intro-cab-slit"></span>
+                </div>
+                <div class="hud-intro-cab-hazard"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-intro-shaft-foot">
+        <span>BASE // 00</span>
+        <span>LOCK_SYS</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FIXED TOPBAR
+       ========================================================= -->
+  <header id="topbar" class="hud-topbar">
+    <a href="index.html" class="hud-logo" aria-label="TRÍ // DEV — Trang chủ">
+      <span class="hud-logo-mark hud-chamfer" aria-hidden="true">T</span>
+      <span>TRÍ // DEV</span>
+    </a>
+
+    <nav class="hud-nav" aria-label="Điều hướng chính">
+      <button type="button" class="hud-nav-item" data-goto="home" data-active="true" aria-current="true">
+        <span>01</span>
+        <span>Home</span>
+      </button>
+      <button type="button" class="hud-nav-item" data-goto="profile">
+        <span>02</span>
+        <span>Profile</span>
+      </button>
+      <button type="button" class="hud-nav-item" data-goto="projects">
+        <span>03</span>
+        <span>Projects</span>
+      </button>
+      <button type="button" class="hud-nav-item" data-goto="contact">
+        <span>04</span>
+        <span>Contact</span>
+      </button>
+    </nav>
+
+    <div class="hud-topbar-right">
+      <a href="blog.html" class="hud-mono hud-text-yellow-hover">Blog ↗</a>
+      <span class="hud-rec" aria-label="Trạng thái: đang hoạt động">
+        <span class="hud-rec-dot" aria-hidden="true"></span>
+        [REC]
+      </span>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       SIDE RAIL NAVIGATION
+       ========================================================= -->
+  <nav id="side-rail" class="hud-rail" aria-label="Điều hướng theo phần">
+    <button type="button" data-goto="home" data-active="true" aria-label="01 Home">
+      <span>01</span>
+      <i aria-hidden="true"></i>
+    </button>
+    <button type="button" data-goto="profile" aria-label="02 Profile">
+      <span>02</span>
+      <i aria-hidden="true"></i>
+    </button>
+    <button type="button" data-goto="projects" aria-label="03 Projects">
+      <span>03</span>
+      <i aria-hidden="true"></i>
+    </button>
+    <button type="button" data-goto="contact" aria-label="04 Contact">
+      <span>04</span>
+      <i aria-hidden="true"></i>
+    </button>
+  </nav>
+
+  <!-- =========================================================
+       MAIN FULL-VIEWPORT SCROLL-SNAP SECTIONS
+       ========================================================= -->
+  <main id="snap-root" class="hud-snap">
+    <!-- 01 — Home -->
+    <section id="home" data-section="home" class="hud-section hud-grid-bg">
+      <div class="hud-hero-stripe" aria-hidden="true"></div>
+      <div class="hud-watermark" aria-hidden="true">INDEX</div>
+      <div class="hud-section-inner">
+        <p class="hud-label">// 01 — Trang cá nhân</p>
+        <h1 class="hud-h1">
+          Xây dựng sản phẩm số <span class="hud-mark">gọn &amp; sắc</span>.
+        </h1>
+        <p class="hud-lead hud-hero-lead">
+          Mình là Trí — lập trình viên theo hướng A.I ứng dụng. Mình thích những sản phẩm ít chi
+          tiết thừa, chạy nhanh và dễ dùng.
+        </p>
+        <div class="hud-hero-actions">
+          <button type="button" class="hud-btn hud-btn-primary hud-chamfer" data-goto="projects">
+            Xem Showcase dự án ↓
+          </button>
+          <button type="button" class="hud-btn hud-btn-outline" data-goto="contact">
+            Liên hệ
+          </button>
+        </div>
+      </div>
+      <div class="hud-scroll-hint" aria-hidden="true">
+        <i></i>
+        <span class="hud-label">Cuộn xuống</span>
+      </div>
+    </section>
+
+    <!-- 02 — Profile -->
+    <section id="profile" data-section="profile" class="hud-section hud-profile-section">
+      <div class="hud-section-inner">
+        <div class="hud-two-col">
+          <div>
+            <p class="hud-label">// 02 — Hồ sơ</p>
+            <h2 class="hud-h2 hud-profile-title">Lập trình viên, tập trung vào A.I ứng dụng.</h2>
+            <p class="hud-lead hud-profile-lead">
+              Mình học và làm việc chủ yếu với C++, C# và Python. Mục tiêu của mình là đưa các mô
+              hình A.I vào những sản phẩm thực tế — gọn, rõ ràng và giải quyết đúng một vấn đề.
+            </p>
+            <p class="hud-lead hud-profile-lead">
+              Ngoài giờ code, mình viết lại những gì học được trên
+              <a href="blog.html" class="hud-text-link">blog</a>.
+            </p>
+          </div>
+          <ul class="hud-spec-grid">
+            <li class="hud-spec">
+              <p class="hud-label">SPEC // 01</p>
+              <p class="hud-spec-title">Ngôn ngữ lập trình cốt lõi</p>
+              <p class="hud-spec-val">C++ · C# · Python</p>
+            </li>
+            <li class="hud-spec">
+              <p class="hud-label">SPEC // 02</p>
+              <p class="hud-spec-title">Chuyên ngành</p>
+              <p class="hud-spec-val">A.I Ứng dụng</p>
+            </li>
+            <li class="hud-spec">
+              <p class="hud-label">SPEC // 03</p>
+              <p class="hud-spec-title">Chứng chỉ</p>
+              <p class="hud-spec-val">Tiếng Anh bậc 2/6</p>
+            </li>
+            <li class="hud-spec">
+              <p class="hud-label">SPEC // 04</p>
+              <p class="hud-spec-title">Định hướng</p>
+              <p class="hud-spec-val">Sản phẩm số gọn &amp; sắc</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 — Project & Product Showcase -->
+    <section
+      id="projects"
+      data-section="projects"
+      class="hud-section hud-dark hud-grid-bg"
+      aria-label="Project &amp; Product Showcase"
+    >
+      <div class="hud-sweep" aria-hidden="true"></div>
+      <div id="showcase-watermark" class="hud-showcase-mark" aria-hidden="true">01</div>
+
+      <div class="hud-section-inner hud-section-inner--top">
+        <div class="hud-showcase-head">
+          <h2 class="hud-label hud-showcase-heading">// 03 — Project &amp; Product Showcase</h2>
+          <span id="showcase-counter" class="hud-mono" aria-live="polite">01 / 04</span>
+        </div>
+
+        <div id="showcase-stage" class="hud-stage">
+          <div id="showcase-visual-wrap" class="hud-visual-wrap">
+            <span class="hud-corner tl" aria-hidden="true"></span>
+            <span class="hud-corner tr" aria-hidden="true"></span>
+            <span class="hud-corner bl" aria-hidden="true"></span>
+            <span class="hud-corner br" aria-hidden="true"></span>
+
+            <div id="showcase-visual" class="hud-visual hud-chamfer hud-swap">
+              <img id="prj-cover" class="hud-visual-cover" alt="" loading="lazy" style="display: none" />
+              <div class="hud-visual-tex hud-stripes" aria-hidden="true"></div>
+
+              <div class="hud-visual-row">
+                <span id="prj-preview-label" class="hud-label">PREVIEW // PRJ-01</span>
+                <span class="hud-mono hud-active-tag">[ACTIVE]</span>
+              </div>
+
+              <div class="hud-visual-center">
+                <span id="prj-code" class="hud-code">KNR</span>
+                <span id="prj-tag" class="hud-badge">AI VISION</span>
+              </div>
+
+              <div class="hud-visual-row hud-visual-row--end">
+                <span id="prj-metric" class="hud-mono">30 FPS</span>
+                <span id="prj-year" class="hud-label">2026</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="showcase-info" class="hud-project-info hud-swap">
+            <div>
+              <span id="prj-badge" class="hud-badge">PRJ // 01</span>
+            </div>
+            <h3 id="prj-title" class="hud-h2 hud-project-title">
+              Kestrel — Nhận diện vật thể thời gian thực
+            </h3>
+            <dl class="hud-meta">
+              <div>
+                <dt class="hud-label">Danh mục</dt>
+                <dd id="prj-category">A.I Ứng dụng</dd>
+              </div>
+              <div>
+                <dt class="hud-label">Vai trò</dt>
+                <dd id="prj-role">Lập trình viên chính</dd>
+              </div>
+              <div>
+                <dt class="hud-label">Stack</dt>
+                <dd id="prj-stack">Python · OpenCV · PyTorch</dd>
+              </div>
+            </dl>
+            <blockquote id="prj-quote" class="hud-quote">
+              “Mô hình nhỏ, chạy được trên máy yếu vẫn tốt hơn mô hình lớn nằm trên giấy.”
+            </blockquote>
+            <p id="prj-desc" class="hud-project-desc">
+              Hệ thống nhận diện vật thể qua camera, tối ưu để chạy mượt trên phần cứng phổ thông và
+              dễ tích hợp vào ứng dụng khác.
+            </p>
+            <div>
+              <a id="prj-cta" href="#contact" class="hud-btn hud-btn-yellow hud-chamfer">
+                Xem chi tiết ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-controls">
+          <div id="showcase-slots" class="hud-slots" role="tablist" aria-label="Chọn dự án"></div>
+          <div class="hud-arrows">
+            <button id="showcase-prev" type="button" class="hud-btn hud-btn-outline hud-btn-sm">
+              ← LAST
+            </button>
+            <button id="showcase-next" type="button" class="hud-btn hud-btn-outline hud-btn-sm">
+              NEXT →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 — Contact -->
+    <section id="contact" data-section="contact" class="hud-section hud-grid-bg">
+      <div class="hud-section-inner">
+        <div class="hud-contact-card hud-two-col">
+          <div>
+            <p class="hud-label">// 04 — Kết nối</p>
+            <h2 class="hud-h2 hud-contact-title">Cùng làm một thứ gì đó gọn gàng.</h2>
+            <p class="hud-lead hud-contact-lead">
+              Có ý tưởng, dự án hoặc chỉ muốn trao đổi về A.I và lập trình? Gửi email cho mình —
+              mình sẽ trả lời sớm nhất có thể.
+            </p>
+            <div class="hud-contact-actions">
+              <button id="copy-email-btn" type="button" class="hud-btn hud-btn-primary hud-chamfer">
+                Copy Email
+              </button>
+              <span id="copy-email-status" class="hud-mono hud-copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+          <div>
+            <a class="hud-link-row" href="https://github.com/tringuyenahz-netizen/Test.git" target="_blank" rel="noopener noreferrer">
+              <span class="hud-link-main">
+                <span class="hud-label hud-link-label">GITHUB</span>
+                <span class="hud-link-value">github.com</span>
+              </span>
+              <span class="hud-mono" aria-hidden="true">↗</span>
+            </a>
+            <a class="hud-link-row" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+              <span class="hud-link-main">
+                <span class="hud-label hud-link-label">LINKEDIN</span>
+                <span class="hud-link-value">linkedin.com</span>
+              </span>
+              <span class="hud-mono" aria-hidden="true">↗</span>
+            </a>
+            <a class="hud-link-row" href="mailto:tringuyentheon@gmail.com">
+              <span class="hud-link-main">
+                <span class="hud-label hud-link-label">Email</span>
+                <span class="hud-link-value">tringuyentheon@gmail.com</span>
+              </span>
+              <span class="hud-mono" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <footer class="hud-footer hud-label">
+        <span>© 2026 TRÍ tringuyentheon@gmail.com</span>
+        <div class="hud-footer-right">
+          <button id="replay-intro-btn" type="button" class="hud-replay-btn" title="Xem lại màn hình Intro">
+            ↻ Replay Intro
+          </button>
+          <span>SYSTEM READY // V1.0</span>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Scripts (không dùng ES module để mở trực tiếp file:// không bị lỗi CORS) -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/intro.js"></script>
+  <script src="assets/js/showcase.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
