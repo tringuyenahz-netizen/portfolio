@@ -30,6 +30,7 @@ jobs:
           python-version: "3.x"
 
       - name: Update blog index
+        working-directory: tri-portfolio-static-v3/tri-portfolio-static-v3
         run: python build_blog.py --wrap
 
       - name: Configure Pages
@@ -38,7 +39,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: "tri-portfolio-static-v3/tri-portfolio-static-v3"
 
       - name: Deploy to GitHub Pages
         id: deployment
